@@ -426,3 +426,14 @@ footer small{
 .carousel-control-prev-icon,.carousel-control-next-icon{
     filter:sepia(1) saturate(.5)
 }
+
+
+/* ---- marco a la medida de cada foto: siempre se ve completa sin scroll (PC y teléfono) ---- */
+/* --alto-max = alto de pantalla menos menú, título, puntos y márgenes */
+.marco-foto{--alto-max:calc(100vh - 340px);position:relative;margin:0 auto;aspect-ratio:var(--ar);width:min(100%,calc(var(--alto-max) * var(--arn)));background:#000}
+@supports(height:100svh){.marco-foto{--alto-max:calc(100svh - 340px)}}
+.marco-foto img{display:block;width:100%;height:100%;object-fit:contain}
+.marco-foto .carousel-caption{left:0;right:0;bottom:0}
+.principal:has(#carruselTrabajos){padding-top:1.5rem;padding-bottom:1.5rem}
+.principal:has(#carruselTrabajos) h1{margin-bottom:1.5rem;font-size:clamp(1.8rem,4vw,2.8rem)}
+@media(max-width:767.98px){#carruselTrabajos{padding:6px}.marco-foto{--alto-max:calc(100vh - 260px)}@supports(height:100svh){.marco-foto{--alto-max:calc(100svh - 260px)}}}
