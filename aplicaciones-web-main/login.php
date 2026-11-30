@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // 1. Buscar al usuario con consulta preparada
     $conn = Conectar();
     $stmt = mysqli_prepare($conn,
-        "SELECT usuario, password_hash, rol FROM usuarios WHERE usuario = ?");
+        "SELECT id, usuario, password_hash, rol FROM usuarios WHERE usuario = ?");
     mysqli_stmt_bind_param($stmt, "s", $usuario);
     mysqli_stmt_execute($stmt);
     $fila = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
@@ -29,6 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // 2. Comparar la contraseña con el hash guardado
     if ($fila && password_verify($clave, $fila['password_hash'])) {
         session_regenerate_id(true);           // Nuevo ID de sesión por seguridad
+        $_SESSION['id']      = $fila['id'];
         $_SESSION['usuario'] = $fila['usuario'];
         $_SESSION['rol']     = $fila['rol'];
         header('Location: index.php');

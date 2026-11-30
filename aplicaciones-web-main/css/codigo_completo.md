@@ -59,16 +59,15 @@
 
 ```css
 body{
-	background: #EEE;
+    background:#EEE
 }
 
 .principal{
-	background: #FFF;
-	border: 1px solid #CCC;
-	margin: 10px auto;
-	padding: 10px;
-	border-radius: 10px;
-	box-shadow: 5px 5px 10px #CCC;
-
+    background:#FFF;
+    border:1px solid #CCC;
+    margin:10px auto;
+    padding:10px;
+    border-radius:10px;
+    box-shadow:5px 5px 10px #CCC
 }
 ```
