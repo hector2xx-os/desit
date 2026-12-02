@@ -446,3 +446,7 @@ img.img-fluid:hover{
 /* ---- foto de fondo en las tarjetas de servicios (mismo tamaño de tarjeta) ---- */
 .card-foto{background-color:#141311;background-size:cover;background-position:center;background-repeat:no-repeat}
 .card-foto h2,.card-foto p{text-shadow:0 1px 10px rgba(0,0,0,.8)}
+
+/* menú: opciones de dos líneas centradas (ej. "Quiénes somos", "Crear cuenta") */
+.navbar .nav-link{text-align:center;line-height:1.5}
+@media(min-width:992px){.navbar-nav{align-items:center}}

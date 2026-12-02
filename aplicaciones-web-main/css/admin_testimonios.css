@@ -412,3 +412,7 @@ footer small{
     border-color:#b45454;
     color:#fff
 }
+
+/* menú: opciones de dos líneas centradas (ej. "Quiénes somos", "Crear cuenta") */
+.navbar .nav-link{text-align:center;line-height:1.5}
+@media(min-width:992px){.navbar-nav{align-items:center}}

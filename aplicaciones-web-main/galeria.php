@@ -1,6 +1,7 @@
 <?php
 $titulo = 'Trabajos previos';
-$css = 'css/galeria.css?v=3'; // ?v= obliga al navegador a recargar el CSS
+$css = 'css/galeria.css';
+$scripts = '<script src="js/galeria.js"></script>';
 include 'header.php';
 
 // Lista de trabajos: arma la ruta de imgtrabajo1.jpeg a imgtrabajo8.jpeg
@@ -20,43 +21,37 @@ for ($i = 1; $i <= 8; $i++) {
 
 <h1 class="text-center mb-4">Trabajos previos</h1>
 
-<div id="carruselTrabajos" class="carousel slide mx-auto"
-     data-bs-ride="carousel" style="max-width: 1000px;">
-    <!-- Puntos de navegación: uno por foto -->
-    <div class="carousel-indicators">
+<!-- Carrusel tipo "coverflow": la foto activa al centro y las demás apiladas a los lados -->
+<div id="carruselTrabajos" class="coverflow">
+    <div class="cf-fondo" style="background-image: url('<?= $trabajos[0]['archivo'] ?>');"></div>
+
+    <div class="cf-escena">
         <?php foreach ($trabajos as $n => $t): ?>
-            <button type="button" data-bs-target="#carruselTrabajos"
-                    data-bs-slide-to="<?= $n ?>"
-                    class="<?= $n === 0 ? 'active' : '' ?>"></button>
+            <figure class="cf-item" data-indice="<?= $n ?>" data-texto="<?= $t['texto'] ?>"
+                    style="--ar: <?= $t['ancho'] ?> / <?= $t['alto'] ?>; --arn: <?= round($t['ancho'] / $t['alto'], 4) ?>;">
+                <img src="<?= $t['archivo'] ?>" alt="<?= $t['texto'] ?>"
+                     width="<?= $t['ancho'] ?>" height="<?= $t['alto'] ?>" draggable="false">
+            </figure>
         <?php endforeach; ?>
     </div>
 
-    <!-- Las diapositivas -->
-     <div class="carousel-inner rounded">
-    <?php foreach ($trabajos as $n => $t): ?>
-       <div class="carousel-item <?= $n === 0 ? 'active' : '' ?>">
-    <div class="marco-foto" style="--ar: <?= $t['ancho'] ?> / <?= $t['alto'] ?>; --arn: <?= round($t['ancho'] / $t['alto'], 4) ?>;">
-        <img src="<?= $t['archivo'] ?>" alt="<?= $t['texto'] ?>"
-             width="<?= $t['ancho'] ?>" height="<?= $t['alto'] ?>">
-        <div class="carousel-caption d-none d-md-block">
-            <h5><?= $t['texto'] ?></h5>
-        </div>
+    <div class="cf-texto">
+        <span class="contador">01 / <?= sprintf('%02d', count($trabajos)) ?></span>
+        <h2><?= $trabajos[0]['texto'] ?></h2>
     </div>
-</div>
-    <?php endforeach; ?>
-</div>
 
     <!-- Flechas -->
-    <button class="carousel-control-prev" type="button"
-            data-bs-target="#carruselTrabajos" data-bs-slide="prev">
-        <span class="carousel-control-prev-icon"></span>
-        <span class="visually-hidden">Anterior</span>
-    </button>
-    <button class="carousel-control-next" type="button"
-            data-bs-target="#carruselTrabajos" data-bs-slide="next">
-        <span class="carousel-control-next-icon"></span>
-        <span class="visually-hidden">Siguiente</span>
-    </button>
+    <button class="cf-flecha cf-anterior" type="button" aria-label="Anterior"></button>
+    <button class="cf-flecha cf-siguiente" type="button" aria-label="Siguiente"></button>
+
+    <!-- Miniaturas -->
+    <div class="miniaturas">
+        <?php foreach ($trabajos as $n => $t): ?>
+            <button type="button" data-indice="<?= $n ?>"
+                    style="background-image: url('<?= $t['archivo'] ?>');"
+                    aria-label="Ver <?= $t['texto'] ?>"></button>
+        <?php endforeach; ?>
+    </div>
 </div>
 
 <?php include 'footer.php'; ?>

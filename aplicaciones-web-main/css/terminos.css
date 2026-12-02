@@ -371,28 +371,30 @@ footer small{
     }
 }
 
-/* ---- toque propio de esta página ---- */
+/* ---- toque propio de esta página: texto corrido, sin numeración ---- */
 .container.principal{
-    max-width:820px
+    max-width:780px
 }
 
-h2.h5{
-    font-size:1.8rem!important;
-    color:var(--text);
-    margin-top:2.6rem!important;
-    padding-top:1.4rem;
-    border-top:1px solid var(--line)
+.principal h2{
+    font-size:1.7rem;
+    color:var(--a2);
+    margin:2.8rem 0 1rem
 }
 
-h2.h5::before{
-    content:"\00A7  ";
-    font:500 .8rem 'Inter',sans-serif;
-    letter-spacing:.2em;
-    color:var(--a)
-}
-
-p{
+.principal p{
     line-height:1.95;
     color:var(--muted);
-    font-size:1.05rem
+    font-size:1.02rem;
+    text-align:justify;
+    hyphens:auto
 }
+
+.principal p.intro{
+    color:var(--text);
+    font-size:1.12rem
+}
+
+/* menú: opciones de dos líneas centradas (ej. "Quiénes somos", "Crear cuenta") */
+.navbar .nav-link{text-align:center;line-height:1.5}
+@media(min-width:992px){.navbar-nav{align-items:center}}

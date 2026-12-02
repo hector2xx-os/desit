@@ -389,3 +389,7 @@ footer small{
 .table tbody td{
     padding:1rem .9rem
 }
+
+/* menú: opciones de dos líneas centradas (ej. "Quiénes somos", "Crear cuenta") */
+.navbar .nav-link{text-align:center;line-height:1.5}
+@media(min-width:992px){.navbar-nav{align-items:center}}

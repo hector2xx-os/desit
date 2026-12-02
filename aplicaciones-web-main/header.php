@@ -3,6 +3,11 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 $titulo = $titulo ?? 'Estudio Fotográfico';
+
+// Versión automática del CSS: cambia cada vez que se guarda el archivo,
+// así el navegador siempre descarga la última versión (no hace falta Ctrl + F5)
+$cssArchivo = strtok($css ?? 'css/index.css', '?');
+$cssVersion = @filemtime(__DIR__ . '/' . $cssArchivo) ?: 1;
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -11,7 +16,12 @@ $titulo = $titulo ?? 'Estudio Fotográfico';
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= $titulo ?> | Estudio Fotográfico</title>
     <link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
-    <link href="<?= htmlspecialchars($css ?? 'css/index.css') ?>" rel="stylesheet">
+    <link href="<?= htmlspecialchars($cssArchivo) ?>?v=<?= $cssVersion ?>" rel="stylesheet">
+    <style>
+        /* menú: opciones de dos líneas centradas en todas las páginas (ej. "Quiénes somos", "Crear cuenta") */
+        .navbar .nav-link { text-align: center; line-height: 1.5; }
+        @media (min-width: 992px) { .navbar-nav { align-items: center; } }
+    </style>
 </head>
 <body>
 

@@ -389,3 +389,7 @@ form.col-md-8 .form-label::before{
 form.col-md-8 textarea{
     min-height:130px
 }
+
+/* menú: opciones de dos líneas centradas (ej. "Quiénes somos", "Crear cuenta") */
+.navbar .nav-link{text-align:center;line-height:1.5}
+@media(min-width:992px){.navbar-nav{align-items:center}}

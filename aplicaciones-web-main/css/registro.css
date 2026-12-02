@@ -395,3 +395,7 @@ form.col-md-6::before{
     color:var(--a);
     margin-bottom:2rem
 }
+
+/* menú: opciones de dos líneas centradas (ej. "Quiénes somos", "Crear cuenta") */
+.navbar .nav-link{text-align:center;line-height:1.5}
+@media(min-width:992px){.navbar-nav{align-items:center}}

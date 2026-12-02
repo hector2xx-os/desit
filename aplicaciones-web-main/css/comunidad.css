@@ -397,3 +397,7 @@ form.card:hover{
     font:italic 300 1.3rem/1.6 'Cormorant Garamond',serif;
     color:var(--text)
 }
+
+/* menú: opciones de dos líneas centradas (ej. "Quiénes somos", "Crear cuenta") */
+.navbar .nav-link{text-align:center;line-height:1.5}
+@media(min-width:992px){.navbar-nav{align-items:center}}

@@ -372,60 +372,63 @@ footer small{
 }
 
 /* ---- toque propio de esta página ---- */
-.row.g-4{
-    counter-reset:p
+.container.principal{max-width:1140px}
+
+/* tarjetas de paquetes con video de fondo */
+.tarjeta-video{
+    position:relative;
+    min-height:380px;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    background:#000
+}
+.tarjeta-video video{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    filter:grayscale(.3) brightness(.75);
+    transition:.6s
+}
+.tarjeta-video::after{  /* oscurece la parte de abajo para que se lea el texto */
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(transparent 30%,rgba(8,8,8,.92));
+    pointer-events:none
+}
+.tarjeta-video:hover video{filter:none;transform:scale(1.04)}
+.tarjeta-texto{position:relative;z-index:1;padding:1.8rem}
+.tarjeta-texto h2{margin:0 0 .4rem;font-size:1.5rem;text-transform:uppercase;letter-spacing:.22em;color:#fff}
+.tarjeta-texto .descripcion{color:#cfc7b8;font-size:.92rem;margin-bottom:1.2rem}
+.tarjeta-texto .precio{font:300 2.1rem 'Cormorant Garamond',serif;color:var(--a2)}
+
+/* calculadora */
+.titulo-calc{font-style:italic;font-size:2.6rem;margin:1rem 0 2rem;color:var(--a2)}
+.calculadora{border:1px solid var(--line)}
+.calculadora .opciones{padding:2.4rem}
+.calculadora .resumen{
+    padding:2.4rem;
+    background:var(--surface);
+    border-left:1px solid var(--line);
+    display:flex;
+    flex-direction:column
+}
+.etiqueta{font:500 .7rem 'Inter',sans-serif;letter-spacing:.35em;text-transform:uppercase;color:var(--a);margin-bottom:1.5rem}
+.resumen .fila{display:flex;justify-content:space-between;color:var(--muted);margin-bottom:.6rem}
+.resumen .fila span{color:var(--text)}
+.total-txt{margin:1.2rem 0 0;padding-top:1.2rem;border-top:1px solid var(--line);font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+#total{font:300 2.8rem/1.1 'Cormorant Garamond',serif;color:var(--a2);margin:0 0 1.8rem}
+.resumen .btn{margin-top:auto}
+
+@media(max-width:767.98px){
+    .tarjeta-video{min-height:320px}
+    .calculadora .opciones,.calculadora .resumen{padding:1.6rem}
+    .calculadora .resumen{border-left:0;border-top:1px solid var(--line)}
 }
 
-.row.g-4 .card{
-    counter-increment:p
-}
-
-.row.g-4 .card-body{
-    padding:2rem 1.4rem!important;
-    text-align:left!important
-}
-
-.row.g-4 .card-body::before{
-    content:"0" counter(p);
-    display:block;
-    font:300 4.2rem/1 'Cormorant Garamond',serif;
-    color:var(--a);
-    opacity:.55;
-    margin-bottom:1rem
-}
-
-.row.g-4 .card h2{
-    text-transform:uppercase;
-    letter-spacing:.22em;
-    font-size:1.3rem
-}
-
-.card .fs-4{
-    font:300 2.5rem 'Cormorant Garamond',serif!important;
-    color:var(--a2)
-}
-
-h2.h4.text-center{
-    font-style:italic;
-    font-size:2.6rem;
-    margin:1.5rem 0 2rem;
-    color:var(--a2)
-}
-
-.card.card-body.col-md-6{
-    padding:2.4rem
-}
-
-.card.card-body.col-md-6:hover{
-    transform:none;
-    border-color:var(--line)
-}
-
-.border-top{
-    border-color:var(--line)!important
-}
-
-#total{
-    font:300 2.1rem 'Cormorant Garamond',serif;
-    color:var(--a2)
-}
+/* menú: opciones de dos líneas centradas (ej. "Quiénes somos", "Crear cuenta") */
+.navbar .nav-link{text-align:center;line-height:1.5}
+@media(min-width:992px){.navbar-nav{align-items:center}}

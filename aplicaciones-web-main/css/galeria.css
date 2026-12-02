@@ -371,69 +371,129 @@ footer small{
     }
 }
 
-/* ---- toque propio de esta página ---- */
-#carruselTrabajos{
-    border:1px solid var(--line);
-    padding:12px;
-    background:#0f0f0f
-}
-
-#carruselTrabajos .carousel-inner{
-    border-radius:0!important
-}
-
-.carousel-item img{
-    filter:grayscale(.25) contrast(1.05)
-}
-
-.carousel-caption{
-    left:12px;
-    right:12px;
-    bottom:12px;
-    text-align:left;
-    background:linear-gradient(transparent,rgba(0,0,0,.88));
-    padding:3.5rem 2rem 1.6rem
-}
-
-.carousel-caption h5{
-    font:300 2rem 'Cormorant Garamond',serif;
-    letter-spacing:.3em;
-    text-transform:uppercase
-}
-
-.carousel-caption h5::before{
-    content:"FOTOARCEE / Portafolio";
-    display:block;
-    font:500 .62rem 'Inter',sans-serif;
-    letter-spacing:.4em;
-    color:#b5a48a;
-    margin-bottom:.5rem
-}
-
-.carousel-indicators [data-bs-target]{
-    width:28px;
-    height:3px;
-    background:#fff;
-    opacity:.4
-}
-
-.carousel-indicators .active{
-    width:48px;
-    background:#b5a48a;
-    opacity:1
-}
-
-.carousel-control-prev-icon,.carousel-control-next-icon{
-    filter:sepia(1) saturate(.5)
-}
-
-
-/* ---- marco a la medida de cada foto: siempre se ve completa sin scroll (PC y teléfono) ---- */
-/* --alto-max = alto de pantalla menos menú, título, puntos y márgenes */
-.marco-foto{--alto-max:calc(100vh - 340px);position:relative;margin:0 auto;aspect-ratio:var(--ar);width:min(100%,calc(var(--alto-max) * var(--arn)));background:#000}
-@supports(height:100svh){.marco-foto{--alto-max:calc(100svh - 340px)}}
-.marco-foto img{display:block;width:100%;height:100%;object-fit:contain}
-.marco-foto .carousel-caption{left:0;right:0;bottom:0}
-.principal:has(#carruselTrabajos){padding-top:1.5rem;padding-bottom:1.5rem}
+/* ---- toque propio de esta página: carrusel tipo "coverflow" ---- */
+.principal:has(#carruselTrabajos){padding-top:1.5rem;padding-bottom:2rem}
 .principal:has(#carruselTrabajos) h1{margin-bottom:1.5rem;font-size:clamp(1.8rem,4vw,2.8rem)}
-@media(max-width:767.98px){#carruselTrabajos{padding:6px}.marco-foto{--alto-max:calc(100vh - 260px)}@supports(height:100svh){.marco-foto{--alto-max:calc(100svh - 260px)}}}
+
+.coverflow{
+    --alto-max:calc(100vh - 380px);   /* alto de pantalla menos menú, título y miniaturas */
+    position:relative;
+    max-width:1100px;
+    margin:0 auto;
+    border:1px solid var(--line);
+    background:#000;
+    overflow:hidden;
+    user-select:none
+}
+@supports(height:100svh){.coverflow{--alto-max:calc(100svh - 380px)}}
+
+/* fondo: la foto activa, desenfocada y oscura */
+.cf-fondo{
+    position:absolute;
+    inset:-60px;
+    background-size:cover;
+    background-position:center;
+    filter:blur(34px) brightness(.3) saturate(.7);
+    transition:background-image .8s
+}
+
+/* escena donde se apilan las fotos */
+.cf-escena{
+    position:relative;
+    height:max(var(--alto-max),320px);
+    perspective:1400px
+}
+.cf-item{
+    position:absolute;
+    left:50%;
+    top:50%;
+    margin:0;
+    aspect-ratio:var(--ar);
+    width:min(62%,calc((max(var(--alto-max),320px) - 4rem) * var(--arn)));
+    transform:translate(-50%,-50%);
+    transition:transform .8s cubic-bezier(.22,.8,.3,1),filter .8s,opacity .8s;
+    box-shadow:0 20px 60px rgba(0,0,0,.75);
+    cursor:pointer
+}
+.cf-item img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cf-item.activa{cursor:default;outline:1px solid rgba(181,164,138,.4);outline-offset:8px}
+
+/* texto abajo a la izquierda */
+.cf-texto{position:absolute;z-index:20;left:2rem;bottom:6.5rem;text-shadow:0 2px 12px rgba(0,0,0,.9);pointer-events:none}
+.contador{display:block;font:500 .68rem 'Inter',sans-serif;letter-spacing:.4em;color:var(--a)}
+.cf-texto h2{margin:.3rem 0 0;font-size:1.5rem;letter-spacing:.25em;text-transform:uppercase;color:var(--text)}
+
+/* flechas: círculo fino dorado */
+.cf-flecha{
+    position:absolute;
+    z-index:20;
+    top:calc(max(var(--alto-max),320px) / 2);
+    transform:translateY(-50%);
+    width:2.8rem;
+    height:2.8rem;
+    border:1px solid var(--a);
+    border-radius:50%;
+    background:rgba(0,0,0,.4);
+    opacity:.8;
+    transition:.3s
+}
+.cf-flecha:hover{opacity:1;background:rgba(181,164,138,.25)}
+.cf-flecha::before{
+    content:"";
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:.7rem;
+    height:.7rem;
+    border-top:1px solid var(--a2);
+    border-left:1px solid var(--a2)
+}
+.cf-anterior{left:1rem}
+.cf-anterior::before{transform:translate(-30%,-50%) rotate(-45deg)}
+.cf-siguiente{right:1rem}
+.cf-siguiente::before{transform:translate(-70%,-50%) rotate(135deg)}
+
+/* miniaturas debajo */
+.miniaturas{
+    position:relative;
+    z-index:20;
+    display:flex;
+    gap:.5rem;
+    justify-content:center;
+    padding:.9rem;
+    background:#0b0b0b;
+    border-top:1px solid var(--line);
+    overflow-x:auto
+}
+.miniaturas button{
+    flex:0 0 auto;
+    width:72px;
+    height:48px;
+    padding:0;
+    border:1px solid transparent;
+    background-color:#141311;
+    background-size:cover;
+    background-position:center;
+    opacity:.35;
+    filter:grayscale(.6);
+    transition:.35s
+}
+.miniaturas button:hover{opacity:.7}
+.miniaturas button.activa{opacity:1;filter:none;border-color:var(--a)}
+
+@media(max-width:767.98px){
+    .coverflow{--alto-max:calc(100vh - 290px)}
+    @supports(height:100svh){.coverflow{--alto-max:calc(100svh - 290px)}}
+    .cf-item{width:min(56%,calc((max(var(--alto-max),320px) - 3rem) * var(--arn)))}
+    .cf-texto{left:1rem;bottom:5rem}
+    .cf-texto h2{font-size:1.1rem}
+    .cf-flecha{width:2.2rem;height:2.2rem}
+    .cf-anterior{left:.5rem}
+    .cf-siguiente{right:.5rem}
+    .miniaturas{justify-content:flex-start;padding:.6rem}
+    .miniaturas button{width:54px;height:38px}
+}
+
+/* menú: opciones de dos líneas centradas (ej. "Quiénes somos", "Crear cuenta") */
+.navbar .nav-link{text-align:center;line-height:1.5}
+@media(min-width:992px){.navbar-nav{align-items:center}}
